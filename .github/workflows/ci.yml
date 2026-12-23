@@ -1,0 +1,49 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: terraform/openai-private
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+      - run: terraform fmt -recursive -check -diff
+      - run: terraform init -backend=false -input=false
+      - run: terraform validate
+      - run: terraform test
+      - name: Validate ALZ example
+        working-directory: terraform/openai-private/examples/alz-spoke
+        run: terraform init -backend=false -input=false && terraform validate
+
+  eval-gate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: eval-gate
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Demo app passes the gate
+        run: python eval_gate.py --adapter demo_adapter:answer --report eval-report.json
+      - name: Leaky demo app is blocked by the gate
+        run: |
+          if DEMO_LEAK=1 python eval_gate.py --adapter demo_adapter:answer; then
+            echo "Gate should have failed on ACL leaks and injection" && exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: eval-gate/eval-report.json

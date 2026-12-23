@@ -1,0 +1,5 @@
+{
+  "anna.hr": ["hr-policy-2026", "hr-salaries", "all-handbook", "ext-vendor-faq"],
+  "tom.eng": ["eng-runbook", "eng-oncall", "all-handbook", "ext-vendor-faq"],
+  "intern": ["all-handbook", "ext-vendor-faq"]
+}

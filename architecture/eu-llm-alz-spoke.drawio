@@ -1,0 +1,417 @@
+<mxfile host="app.diagrams.net" modified="2026-12-17T19:50:00.000Z" agent="ShipYourLLM diagram2tf" version="24.7.17" compressed="false">
+  <diagram id="eu-llm-alz-spoke" name="EU LLM ALZ Spoke">
+    <mxGraphModel dx="1480" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="920" background="#06101f" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Stack-level configuration badge (Edit Data / Ctrl+M in draw.io to customize) -->
+        <object id="stack_config"
+                label="&lt;b&gt;Ship Your LLM — EU Azure Landing Zone Spoke (Full Stack)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#3fe0e6&quot;&gt;Mode: alz_spoke · Region: swedencentral · RG: rg-llm-prod-swc · Gateway: Required&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#8ba3c4&quot;&gt;Select any node or arrow and press Ctrl+M (Edit Data) to customize IaC parameters&lt;/font&gt;"
+                syl_kind="stack_config"
+                syl_stack_name="eu-llm-alz-spoke"
+                syl_landing_zone_mode="alz_spoke"
+                syl_resource_group_name="rg-llm-prod-swc"
+                syl_location="swedencentral"
+                syl_environment="prod"
+                syl_require_gateway="true"
+                syl_tags="{&quot;workload&quot;:&quot;llm&quot;,&quot;environment&quot;:&quot;prod&quot;,&quot;managed_by&quot;:&quot;shipyourllm-diagram2tf&quot;}">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=14;fillColor=#0a1d38;strokeColor=#f2c14e;strokeWidth=2;fontColor=#eef4ff;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="30" y="20" width="760" height="72" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <!-- External user & Entra ID -->
+        <object id="user"
+                label="&lt;b&gt;Internal User&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#b3c4de&quot;&gt;Corp VPN / Private Ingress&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#8ba3c4&quot; style=&quot;font-size:10px&quot;&gt;CONTEXT · Q05, Q09&lt;/font&gt;"
+                syl_kind="user"
+                syl_mode="context"
+                syl_controls="Q05,Q09">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c2344;strokeColor=#1e3d66;strokeWidth=1.5;fontColor=#eef4ff;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="30" y="210" width="150" height="90" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="entra_id"
+                label="&lt;b&gt;Microsoft Entra ID&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#b3c4de&quot;&gt;SSO · Conditional Access · MFA · OBO&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#3fe0e6&quot; style=&quot;font-size:10px&quot;&gt;BYO · Q01, Q03, Q05&lt;/font&gt;"
+                syl_kind="entra_id"
+                syl_mode="byo"
+                syl_controls="Q01,Q03,Q05">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f3261;strokeColor=#35a7ff;strokeWidth=2;fontColor=#eef4ff;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="220" y="210" width="190" height="90" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <!-- Existing ALZ Spoke VNet container -->
+        <object id="vnet_spoke"
+                label="Existing ALZ Spoke VNet · swedencentral (BYO)"
+                syl_kind="vnet"
+                syl_mode="byo"
+                syl_location="swedencentral"
+                syl_controls="Q06,Q07">
+          <mxCell style="swimlane;startSize=32;rounded=1;dashed=1;dashPattern=8 6;fillColor=#081831;strokeColor=#3fe0e6;strokeWidth=2;fontColor=#3fe0e6;fontStyle=1;fontFamily=Helvetica;fontSize=12;collapsible=0;" vertex="1" parent="1">
+            <mxGeometry x="450" y="115" width="630" height="460" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <!-- App Subnet (BYO) -->
+        <object id="snet_app"
+                label="snet-app (BYO App Subnet)"
+                syl_kind="subnet"
+                syl_role="app"
+                syl_mode="byo"
+                syl_controls="Q05">
+          <mxCell style="swimlane;startSize=26;rounded=1;dashed=1;dashPattern=4 4;fillColor=#0a1d38;strokeColor=#1e3d66;strokeWidth=1.5;fontColor=#b3c4de;fontStyle=1;fontFamily=Helvetica;fontSize=11;collapsible=0;" vertex="1" parent="vnet_spoke">
+            <mxGeometry x="20" y="48" width="250" height="175" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="app_identity"
+                label="&lt;b&gt;Your App + Managed Identity&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#b3c4de&quot;&gt;id-llm-app-prod · Zero API Keys&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#35c97e&quot; style=&quot;font-size:10px&quot;&gt;RESOURCE · Q01, Q02&lt;/font&gt;"
+                syl_kind="app_identity"
+                syl_mode="resource"
+                syl_name="id-llm-app-prod"
+                syl_controls="Q01,Q02">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f3261;strokeColor=#35a7ff;strokeWidth=2;fontColor=#eef4ff;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="snet_app">
+            <mxGeometry x="15" y="45" width="220" height="100" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <!-- Dedicated APIM Subnet (BYO) -->
+        <object id="snet_apim"
+                label="snet-apim (BYO APIM Subnet)"
+                syl_kind="subnet"
+                syl_role="apim"
+                syl_mode="byo"
+                syl_controls="Q06,Q10">
+          <mxCell style="swimlane;startSize=26;rounded=1;dashed=1;dashPattern=4 4;fillColor=#0a1d38;strokeColor=#f2c14e;strokeWidth=1.5;fontColor=#f2c14e;fontStyle=1;fontFamily=Helvetica;fontSize=11;collapsible=0;" vertex="1" parent="vnet_spoke">
+            <mxGeometry x="20" y="245" width="250" height="190" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="apim_gateway"
+                label="&lt;b&gt;APIM / AI Gateway&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#b3c4de&quot;&gt;apim-llm-prod-swc · Premium · Internal VNet&lt;br&gt;30k TPM · Entra-only callers&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#35c97e&quot; style=&quot;font-size:10px&quot;&gt;MODULE: apim-ai-gateway · Q01, Q06, Q10&lt;/font&gt;"
+                syl_kind="apim_gateway"
+                syl_mode="module"
+                syl_module="apim-ai-gateway"
+                syl_name="apim-llm-prod-swc"
+                syl_location="swedencentral"
+                syl_sku_name="Premium_1"
+                syl_publisher_name="Ship Your LLM Platform"
+                syl_publisher_email="platform@company.eu"
+                syl_tokens_per_minute="30000"
+                syl_requests_per_minute="60"
+                syl_controls="Q01,Q06,Q10">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f3a75;strokeColor=#35c97e;strokeWidth=2.5;fontColor=#eef4ff;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="snet_apim">
+            <mxGeometry x="15" y="45" width="220" height="115" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <!-- Private Endpoint Subnet (BYO) -->
+        <object id="snet_pe"
+                label="snet-pe (BYO Private Endpoint Subnet)"
+                syl_kind="subnet"
+                syl_role="private_endpoints"
+                syl_mode="byo"
+                syl_controls="Q06,Q07">
+          <mxCell style="swimlane;startSize=26;rounded=1;dashed=1;dashPattern=4 4;fillColor=#0a1d38;strokeColor=#3fe0e6;strokeWidth=1.5;fontColor=#3fe0e6;fontStyle=1;fontFamily=Helvetica;fontSize=11;collapsible=0;" vertex="1" parent="vnet_spoke">
+            <mxGeometry x="300" y="48" width="310" height="387" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="openai_chat"
+                label="&lt;b&gt;Azure OpenAI / AI Foundry&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#b3c4de&quot;&gt;aoai-llm-prod-swc · DataZoneStandard (EU)&lt;br&gt;local_auth=false · public_access=false&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#35c97e&quot; style=&quot;font-size:10px&quot;&gt;MODULE: openai-private · Q01, Q02, Q06, Q07, Q11&lt;/font&gt;"
+                syl_kind="openai"
+                syl_mode="module"
+                syl_module="openai-private"
+                syl_name="aoai-llm-prod-swc"
+                syl_location="swedencentral"
+                syl_account_kind="OpenAI"
+                syl_deployments="{&quot;chat&quot;:{&quot;model_name&quot;:&quot;gpt-5.1&quot;,&quot;model_version&quot;:&quot;2025-11-13&quot;,&quot;sku_name&quot;:&quot;DataZoneStandard&quot;,&quot;capacity&quot;:30,&quot;version_upgrade_option&quot;:&quot;NoAutoUpgrade&quot;}}"
+                syl_controls="Q01,Q02,Q06,Q07,Q11">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f3a75;strokeColor=#35c97e;strokeWidth=2.5;fontColor=#eef4ff;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="snet_pe">
+            <mxGeometry x="15" y="40" width="280" height="98" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="ai_search"
+                label="&lt;b&gt;Azure AI Search&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#b3c4de&quot;&gt;srch-llm-prod-swc · Standard · Entra RBAC&lt;br&gt;local_auth=false · public_access=false&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#35c97e&quot; style=&quot;font-size:10px&quot;&gt;MODULE: ai-search-private · Q01, Q04, Q06, Q07&lt;/font&gt;"
+                syl_kind="ai_search"
+                syl_mode="module"
+                syl_module="ai-search-private"
+                syl_name="srch-llm-prod-swc"
+                syl_location="swedencentral"
+                syl_sku="standard"
+                syl_replica_count="1"
+                syl_partition_count="1"
+                syl_controls="Q01,Q04,Q06,Q07">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f3a75;strokeColor=#35c97e;strokeWidth=2.5;fontColor=#eef4ff;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="snet_pe">
+            <mxGeometry x="15" y="154" width="280" height="98" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="key_vault"
+                label="&lt;b&gt;Azure Key Vault&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#b3c4de&quot;&gt;kv-llm-prod-swc · RBAC-only · Purge Prot.&lt;br&gt;public_access=false · 90d retention&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#35c97e&quot; style=&quot;font-size:10px&quot;&gt;MODULE: key-vault-private · Q01, Q06, Q07&lt;/font&gt;"
+                syl_kind="key_vault"
+                syl_mode="module"
+                syl_module="key-vault-private"
+                syl_name="kv-llm-prod-swc"
+                syl_location="swedencentral"
+                syl_sku_name="standard"
+                syl_soft_delete_retention_days="90"
+                syl_controls="Q01,Q06,Q07">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f3a75;strokeColor=#35c97e;strokeWidth=2.5;fontColor=#eef4ff;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="snet_pe">
+            <mxGeometry x="15" y="268" width="280" height="98" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <!-- Connectivity Hub Private DNS Zones (BYO ALZ) -->
+        <object id="hub_dns_openai"
+                label="&lt;b&gt;Private DNS · OpenAI&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#b3c4de&quot;&gt;privatelink.openai.azure.com&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#3fe0e6&quot; style=&quot;font-size:10px&quot;&gt;BYO ALZ HUB · Q07&lt;/font&gt;"
+                syl_kind="private_dns_zone"
+                syl_mode="byo"
+                syl_zone_name="privatelink.openai.azure.com"
+                syl_managed_by_policy="false"
+                syl_controls="Q07">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c2344;strokeColor=#3fe0e6;strokeWidth=2;fontColor=#eef4ff;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="1140" y="205" width="250" height="86" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="hub_dns_search"
+                label="&lt;b&gt;Private DNS · AI Search&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#b3c4de&quot;&gt;privatelink.search.windows.net&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#3fe0e6&quot; style=&quot;font-size:10px&quot;&gt;BYO ALZ HUB · Q07&lt;/font&gt;"
+                syl_kind="private_dns_zone"
+                syl_mode="byo"
+                syl_zone_name="privatelink.search.windows.net"
+                syl_managed_by_policy="false"
+                syl_controls="Q07">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c2344;strokeColor=#3fe0e6;strokeWidth=2;fontColor=#eef4ff;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="1140" y="320" width="250" height="86" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="hub_dns_kv"
+                label="&lt;b&gt;Private DNS · Key Vault&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#b3c4de&quot;&gt;privatelink.vaultcore.azure.net&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#3fe0e6&quot; style=&quot;font-size:10px&quot;&gt;BYO ALZ HUB · Q07&lt;/font&gt;"
+                syl_kind="private_dns_zone"
+                syl_mode="byo"
+                syl_zone_name="privatelink.vaultcore.azure.net"
+                syl_managed_by_policy="false"
+                syl_controls="Q07">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c2344;strokeColor=#3fe0e6;strokeWidth=2;fontColor=#eef4ff;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="1140" y="435" width="250" height="86" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <!-- Hub Egress Firewall / UDR (BYO ALZ) -->
+        <object id="egress_fw"
+                label="&lt;b&gt;Egress Firewall / UDR Allow-List&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#ffb59f&quot;&gt;Arbitrary outbound traffic blocked · Approved Azure &amp;amp; Entra only&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#ff7a5c&quot; style=&quot;font-size:10px&quot;&gt;BYO ALZ HUB · Q08&lt;/font&gt;"
+                syl_kind="egress_firewall"
+                syl_mode="byo"
+                syl_controls="Q08">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#221216;strokeColor=#ff7a5c;strokeWidth=2;fontColor=#eef4ff;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="450" y="615" width="630" height="72" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <!-- Observability Foundation -->
+        <object id="log_analytics"
+                label="&lt;b&gt;Log Analytics Workspace&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#b3c4de&quot;&gt;Audit trail · Retention cap · RBAC-scoped&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#3fe0e6&quot; style=&quot;font-size:10px&quot;&gt;BYO MANAGEMENT · LOGGING&lt;/font&gt;"
+                syl_kind="log_analytics"
+                syl_mode="byo"
+                syl_retention_days="90"
+                syl_controls="LOGGING">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c2344;strokeColor=#35a7ff;strokeWidth=2;fontColor=#eef4ff;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="450" y="730" width="290" height="92" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="azure_monitor"
+                label="&lt;b&gt;Azure Monitor Alerts&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#b3c4de&quot;&gt;Token spike · 429 quota · 5xx · 401/403 KQL&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#35c97e&quot; style=&quot;font-size:10px&quot;&gt;MODULE: observability · LOGGING&lt;/font&gt;"
+                syl_kind="monitor"
+                syl_mode="module"
+                syl_module="observability"
+                syl_name="llm-prod-swc"
+                syl_location="swedencentral"
+                syl_token_spike_threshold="500000"
+                syl_client_error_threshold="25"
+                syl_server_error_threshold="5"
+                syl_controls="LOGGING">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f3a75;strokeColor=#35c97e;strokeWidth=2.5;fontColor=#eef4ff;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="790" y="730" width="290" height="92" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <!-- Typed Edges (Data Flows, RBAC, Private DNS, Egress, Diagnostics) -->
+        <object id="edge_user_entra"
+                label="SSO + MFA"
+                syl_edge="auth"
+                syl_controls="Q05">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#f2c14e;strokeWidth=2;fontColor=#f2c14e;fontSize=10;labelBackgroundColor=#06101f;" edge="1" parent="1" source="user" target="entra_id">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="edge_entra_app"
+                label="OBO Token"
+                syl_edge="obo_auth"
+                syl_controls="Q04,Q05">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35a7ff;strokeWidth=2;fontColor=#35a7ff;fontSize=10;labelBackgroundColor=#06101f;" edge="1" parent="1" source="entra_id" target="app_identity">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="edge_app_apim"
+                label="Private route"
+                syl_edge="app_to_gateway"
+                syl_controls="Q10">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#f2c14e;strokeWidth=2;fontColor=#f2c14e;fontSize=10;labelBackgroundColor=#0a1d38;" edge="1" parent="1" source="app_identity" target="apim_gateway">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="edge_apim_openai"
+                label="Token quota gate + MI"
+                syl_edge="gateway_to_model"
+                syl_controls="Q01,Q02,Q10">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35c97e;strokeWidth=2;fontColor=#35c97e;fontSize=10;labelBackgroundColor=#081831;" edge="1" parent="1" source="apim_gateway" target="openai_chat">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="edge_app_openai_rbac"
+                label="Entra MI · OpenAI User"
+                syl_edge="rbac_inference"
+                syl_role="Cognitive Services OpenAI User"
+                syl_controls="Q01,Q02">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35c97e;strokeWidth=2;fontColor=#35c97e;fontSize=10;labelBackgroundColor=#081831;" edge="1" parent="1" source="app_identity" target="openai_chat">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="edge_app_search_rbac"
+                label="Entra MI · Search Reader"
+                syl_edge="rbac_search_query"
+                syl_role="Search Index Data Reader"
+                syl_controls="Q01,Q02,Q04">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35c97e;strokeWidth=2;fontColor=#35c97e;fontSize=10;labelBackgroundColor=#081831;" edge="1" parent="1" source="app_identity" target="ai_search">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="edge_app_kv_rbac"
+                label="Entra MI · KV Secrets User"
+                syl_edge="rbac_secrets_read"
+                syl_role="Key Vault Secrets User"
+                syl_controls="Q01,Q02">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35c97e;strokeWidth=2;fontColor=#35c97e;fontSize=10;labelBackgroundColor=#081831;" edge="1" parent="1" source="app_identity" target="key_vault">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="edge_openai_dns"
+                label="Private DNS"
+                syl_edge="private_dns"
+                syl_controls="Q06,Q07">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#3fe0e6;strokeWidth=2;fontColor=#3fe0e6;fontSize=10;labelBackgroundColor=#06101f;" edge="1" parent="1" source="openai_chat" target="hub_dns_openai">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="edge_search_dns"
+                label="Private DNS"
+                syl_edge="private_dns"
+                syl_controls="Q06,Q07">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#3fe0e6;strokeWidth=2;fontColor=#3fe0e6;fontSize=10;labelBackgroundColor=#06101f;" edge="1" parent="1" source="ai_search" target="hub_dns_search">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="edge_kv_dns"
+                label="Private DNS"
+                syl_edge="private_dns"
+                syl_controls="Q06,Q07">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#3fe0e6;strokeWidth=2;fontColor=#3fe0e6;fontSize=10;labelBackgroundColor=#06101f;" edge="1" parent="1" source="key_vault" target="hub_dns_kv">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="edge_vnet_egress"
+                label="UDR 0.0.0.0/0 → Firewall"
+                syl_edge="egress_udr"
+                syl_controls="Q08">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#ff7a5c;strokeWidth=2;fontColor=#ffb59f;fontSize=10;labelBackgroundColor=#06101f;" edge="1" parent="1" source="vnet_spoke" target="egress_fw">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+
+        <object id="edge_openai_logs"
+                label="Diagnostics"
+                syl_edge="diagnostics"
+                syl_controls="LOGGING">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35a7ff;strokeWidth=1.5;fontColor=#35a7ff;fontSize=10;labelBackgroundColor=#06101f;" edge="1" parent="1" source="openai_chat" target="log_analytics">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1105" y="252"/>
+                <mxPoint x="1105" y="705"/>
+                <mxPoint x="595" y="705"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object id="edge_search_logs"
+                label="Diagnostics"
+                syl_edge="diagnostics"
+                syl_controls="LOGGING">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35a7ff;strokeWidth=1.5;fontColor=#35a7ff;fontSize=10;labelBackgroundColor=#06101f;" edge="1" parent="1" source="ai_search" target="log_analytics">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1105" y="366"/>
+                <mxPoint x="1105" y="705"/>
+                <mxPoint x="595" y="705"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object id="edge_kv_logs"
+                label="Diagnostics"
+                syl_edge="diagnostics"
+                syl_controls="LOGGING">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35a7ff;strokeWidth=1.5;fontColor=#35a7ff;fontSize=10;labelBackgroundColor=#06101f;" edge="1" parent="1" source="key_vault" target="log_analytics">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="1105" y="480"/>
+                <mxPoint x="1105" y="705"/>
+                <mxPoint x="595" y="705"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object id="edge_apim_logs"
+                label="Gateway Audit Logs"
+                syl_edge="diagnostics"
+                syl_controls="Q10,LOGGING">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35a7ff;strokeWidth=1.5;fontColor=#35a7ff;fontSize=10;labelBackgroundColor=#06101f;" edge="1" parent="1" source="apim_gateway" target="log_analytics">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="425" y="462"/>
+                <mxPoint x="425" y="776"/>
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </object>
+
+        <object id="edge_logs_monitor"
+                label="KQL &amp; Metric Alerts"
+                syl_edge="alerts"
+                syl_controls="LOGGING">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35c97e;strokeWidth=2;fontColor=#35c97e;fontSize=10;labelBackgroundColor=#06101f;" edge="1" parent="1" source="log_analytics" target="azure_monitor">
+            <mxGeometry relative="1" as="geometry"/>
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
