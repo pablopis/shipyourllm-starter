@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" modified="2026-12-17T19:50:00.000Z" agent="ShipYourLLM diagram2tf" version="24.7.17" compressed="false">
   <diagram id="eu-llm-alz-spoke" name="EU LLM ALZ Spoke">
-    <mxGraphModel dx="1480" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="920" background="#06101f" math="0" shadow="0">
+    <mxGraphModel dx="1480" dy="960" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1740" pageHeight="870" background="#06101f" math="0" shadow="0">
       <root>
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
@@ -28,7 +28,7 @@
                 syl_mode="context"
                 syl_controls="Q05,Q09">
           <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c2344;strokeColor=#1e3d66;strokeWidth=1.5;fontColor=#eef4ff;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-            <mxGeometry x="30" y="210" width="150" height="90" as="geometry"/>
+            <mxGeometry x="30" y="213" width="150" height="90" as="geometry"/>
           </mxCell>
         </object>
 
@@ -38,7 +38,7 @@
                 syl_mode="byo"
                 syl_controls="Q01,Q03,Q05">
           <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f3261;strokeColor=#35a7ff;strokeWidth=2;fontColor=#eef4ff;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-            <mxGeometry x="220" y="210" width="190" height="90" as="geometry"/>
+            <mxGeometry x="260" y="213" width="190" height="90" as="geometry"/>
           </mxCell>
         </object>
 
@@ -50,7 +50,7 @@
                 syl_location="swedencentral"
                 syl_controls="Q06,Q07">
           <mxCell style="swimlane;startSize=32;rounded=1;dashed=1;dashPattern=8 6;fillColor=#081831;strokeColor=#3fe0e6;strokeWidth=2;fontColor=#3fe0e6;fontStyle=1;fontFamily=Helvetica;fontSize=12;collapsible=0;" vertex="1" parent="1">
-            <mxGeometry x="450" y="115" width="630" height="460" as="geometry"/>
+            <mxGeometry x="540" y="115" width="800" height="460" as="geometry"/>
           </mxCell>
         </object>
 
@@ -115,7 +115,7 @@
                 syl_mode="byo"
                 syl_controls="Q06,Q07">
           <mxCell style="swimlane;startSize=26;rounded=1;dashed=1;dashPattern=4 4;fillColor=#0a1d38;strokeColor=#3fe0e6;strokeWidth=1.5;fontColor=#3fe0e6;fontStyle=1;fontFamily=Helvetica;fontSize=11;collapsible=0;" vertex="1" parent="vnet_spoke">
-            <mxGeometry x="300" y="48" width="310" height="387" as="geometry"/>
+            <mxGeometry x="470" y="48" width="310" height="387" as="geometry"/>
           </mxCell>
         </object>
 
@@ -130,7 +130,7 @@
                 syl_deployments="{&quot;chat&quot;:{&quot;model_name&quot;:&quot;gpt-5.1&quot;,&quot;model_version&quot;:&quot;2025-11-13&quot;,&quot;sku_name&quot;:&quot;DataZoneStandard&quot;,&quot;capacity&quot;:30,&quot;version_upgrade_option&quot;:&quot;NoAutoUpgrade&quot;}}"
                 syl_controls="Q01,Q02,Q06,Q07,Q11">
           <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f3a75;strokeColor=#35c97e;strokeWidth=2.5;fontColor=#eef4ff;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="snet_pe">
-            <mxGeometry x="15" y="40" width="280" height="98" as="geometry"/>
+            <mxGeometry x="15" y="268" width="280" height="98" as="geometry"/>
           </mxCell>
         </object>
 
@@ -161,7 +161,7 @@
                 syl_soft_delete_retention_days="90"
                 syl_controls="Q01,Q06,Q07">
           <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f3a75;strokeColor=#35c97e;strokeWidth=2.5;fontColor=#eef4ff;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="snet_pe">
-            <mxGeometry x="15" y="268" width="280" height="98" as="geometry"/>
+            <mxGeometry x="15" y="40" width="280" height="98" as="geometry"/>
           </mxCell>
         </object>
 
@@ -174,7 +174,7 @@
                 syl_managed_by_policy="false"
                 syl_controls="Q07">
           <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c2344;strokeColor=#3fe0e6;strokeWidth=2;fontColor=#eef4ff;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-            <mxGeometry x="1140" y="205" width="250" height="86" as="geometry"/>
+            <mxGeometry x="1460" y="437" width="250" height="86" as="geometry"/>
           </mxCell>
         </object>
 
@@ -186,7 +186,7 @@
                 syl_managed_by_policy="false"
                 syl_controls="Q07">
           <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c2344;strokeColor=#3fe0e6;strokeWidth=2;fontColor=#eef4ff;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-            <mxGeometry x="1140" y="320" width="250" height="86" as="geometry"/>
+            <mxGeometry x="1460" y="323" width="250" height="86" as="geometry"/>
           </mxCell>
         </object>
 
@@ -198,7 +198,7 @@
                 syl_managed_by_policy="false"
                 syl_controls="Q07">
           <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c2344;strokeColor=#3fe0e6;strokeWidth=2;fontColor=#eef4ff;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-            <mxGeometry x="1140" y="435" width="250" height="86" as="geometry"/>
+            <mxGeometry x="1460" y="209" width="250" height="86" as="geometry"/>
           </mxCell>
         </object>
 
@@ -209,7 +209,7 @@
                 syl_mode="byo"
                 syl_controls="Q08">
           <mxCell style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#221216;strokeColor=#ff7a5c;strokeWidth=2;fontColor=#eef4ff;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-            <mxGeometry x="450" y="615" width="630" height="72" as="geometry"/>
+            <mxGeometry x="540" y="615" width="800" height="72" as="geometry"/>
           </mxCell>
         </object>
 
@@ -221,7 +221,7 @@
                 syl_retention_days="90"
                 syl_controls="LOGGING">
           <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0c2344;strokeColor=#35a7ff;strokeWidth=2;fontColor=#eef4ff;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-            <mxGeometry x="450" y="730" width="290" height="92" as="geometry"/>
+            <mxGeometry x="540" y="745" width="290" height="92" as="geometry"/>
           </mxCell>
         </object>
 
@@ -237,7 +237,7 @@
                 syl_server_error_threshold="5"
                 syl_controls="LOGGING">
           <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0f3a75;strokeColor=#35c97e;strokeWidth=2.5;fontColor=#eef4ff;fontFamily=Helvetica;fontSize=12;" vertex="1" parent="1">
-            <mxGeometry x="790" y="730" width="290" height="92" as="geometry"/>
+            <mxGeometry x="1050" y="745" width="290" height="92" as="geometry"/>
           </mxCell>
         </object>
 
@@ -246,8 +246,8 @@
                 label="SSO + MFA"
                 syl_edge="auth"
                 syl_controls="Q05">
-          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#f2c14e;strokeWidth=2;fontColor=#f2c14e;fontSize=10;labelBackgroundColor=#06101f;" edge="1" parent="1" source="user" target="entra_id">
-            <mxGeometry relative="1" as="geometry"/>
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#f2c14e;strokeWidth=2;fontColor=#f2c14e;fontSize=10;labelBackgroundColor=#06101f;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="user" target="entra_id">
+            <mxGeometry relative="1" as="geometry" />
           </mxCell>
         </object>
 
@@ -255,8 +255,8 @@
                 label="OBO Token"
                 syl_edge="obo_auth"
                 syl_controls="Q04,Q05">
-          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35a7ff;strokeWidth=2;fontColor=#35a7ff;fontSize=10;labelBackgroundColor=#06101f;" edge="1" parent="1" source="entra_id" target="app_identity">
-            <mxGeometry relative="1" as="geometry"/>
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35a7ff;strokeWidth=2;fontColor=#35a7ff;fontSize=10;labelBackgroundColor=#06101f;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="entra_id" target="app_identity">
+            <mxGeometry x="-0.28" relative="1" as="geometry" />
           </mxCell>
         </object>
 
@@ -264,8 +264,8 @@
                 label="Private route"
                 syl_edge="app_to_gateway"
                 syl_controls="Q10">
-          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#f2c14e;strokeWidth=2;fontColor=#f2c14e;fontSize=10;labelBackgroundColor=#0a1d38;" edge="1" parent="1" source="app_identity" target="apim_gateway">
-            <mxGeometry relative="1" as="geometry"/>
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#f2c14e;strokeWidth=2;fontColor=#f2c14e;fontSize=10;labelBackgroundColor=#0a1d38;exitX=0.905;exitY=1;exitDx=0;exitDy=0;entryX=0.905;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="app_identity" target="apim_gateway">
+            <mxGeometry x="-0.155" relative="1" as="geometry" />
           </mxCell>
         </object>
 
@@ -273,8 +273,8 @@
                 label="Token quota gate + MI"
                 syl_edge="gateway_to_model"
                 syl_controls="Q01,Q02,Q10">
-          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35c97e;strokeWidth=2;fontColor=#35c97e;fontSize=10;labelBackgroundColor=#081831;" edge="1" parent="1" source="apim_gateway" target="openai_chat">
-            <mxGeometry relative="1" as="geometry"/>
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35c97e;strokeWidth=2;fontColor=#35c97e;fontSize=10;labelBackgroundColor=#081831;exitX=1;exitY=0.8226087;exitDx=0;exitDy=0;entryX=0;entryY=0.7;entryDx=0;entryDy=0;" edge="1" parent="1" source="apim_gateway" target="openai_chat">
+            <mxGeometry relative="1" as="geometry" />
           </mxCell>
         </object>
 
@@ -283,8 +283,13 @@
                 syl_edge="rbac_inference"
                 syl_role="Cognitive Services OpenAI User"
                 syl_controls="Q01,Q02">
-          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35c97e;strokeWidth=2;fontColor=#35c97e;fontSize=10;labelBackgroundColor=#081831;" edge="1" parent="1" source="app_identity" target="openai_chat">
-            <mxGeometry relative="1" as="geometry"/>
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35c97e;strokeWidth=2;fontColor=#35c97e;fontSize=10;labelBackgroundColor=#081831;exitX=1;exitY=0.756;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="app_identity" target="openai_chat">
+            <mxGeometry x="0.49" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="835" y="283.6" />
+                <mxPoint x="835" y="460.4" />
+              </Array>
+            </mxGeometry>
           </mxCell>
         </object>
 
@@ -293,8 +298,13 @@
                 syl_edge="rbac_search_query"
                 syl_role="Search Index Data Reader"
                 syl_controls="Q01,Q02,Q04">
-          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35c97e;strokeWidth=2;fontColor=#35c97e;fontSize=10;labelBackgroundColor=#081831;" edge="1" parent="1" source="app_identity" target="ai_search">
-            <mxGeometry relative="1" as="geometry"/>
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35c97e;strokeWidth=2;fontColor=#35c97e;fontSize=10;labelBackgroundColor=#081831;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="app_identity" target="ai_search">
+            <mxGeometry x="0.45" relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="855" y="258" />
+                <mxPoint x="855" y="366" />
+              </Array>
+            </mxGeometry>
           </mxCell>
         </object>
 
@@ -303,8 +313,8 @@
                 syl_edge="rbac_secrets_read"
                 syl_role="Key Vault Secrets User"
                 syl_controls="Q01,Q02">
-          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35c97e;strokeWidth=2;fontColor=#35c97e;fontSize=10;labelBackgroundColor=#081831;" edge="1" parent="1" source="app_identity" target="key_vault">
-            <mxGeometry relative="1" as="geometry"/>
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35c97e;strokeWidth=2;fontColor=#35c97e;fontSize=10;labelBackgroundColor=#081831;exitX=1;exitY=0.244;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" edge="1" parent="1" source="app_identity" target="key_vault">
+            <mxGeometry relative="1" as="geometry" />
           </mxCell>
         </object>
 
@@ -312,8 +322,8 @@
                 label="Private DNS"
                 syl_edge="private_dns"
                 syl_controls="Q06,Q07">
-          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#3fe0e6;strokeWidth=2;fontColor=#3fe0e6;fontSize=10;labelBackgroundColor=#06101f;" edge="1" parent="1" source="openai_chat" target="hub_dns_openai">
-            <mxGeometry relative="1" as="geometry"/>
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#3fe0e6;strokeWidth=2;fontColor=#3fe0e6;fontSize=10;labelBackgroundColor=#06101f;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="openai_chat" target="hub_dns_openai">
+            <mxGeometry x="0.38" relative="1" as="geometry" />
           </mxCell>
         </object>
 
@@ -321,8 +331,8 @@
                 label="Private DNS"
                 syl_edge="private_dns"
                 syl_controls="Q06,Q07">
-          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#3fe0e6;strokeWidth=2;fontColor=#3fe0e6;fontSize=10;labelBackgroundColor=#06101f;" edge="1" parent="1" source="ai_search" target="hub_dns_search">
-            <mxGeometry relative="1" as="geometry"/>
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#3fe0e6;strokeWidth=2;fontColor=#3fe0e6;fontSize=10;labelBackgroundColor=#06101f;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ai_search" target="hub_dns_search">
+            <mxGeometry x="0.38" relative="1" as="geometry" />
           </mxCell>
         </object>
 
@@ -330,8 +340,8 @@
                 label="Private DNS"
                 syl_edge="private_dns"
                 syl_controls="Q06,Q07">
-          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#3fe0e6;strokeWidth=2;fontColor=#3fe0e6;fontSize=10;labelBackgroundColor=#06101f;" edge="1" parent="1" source="key_vault" target="hub_dns_kv">
-            <mxGeometry relative="1" as="geometry"/>
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#3fe0e6;strokeWidth=2;fontColor=#3fe0e6;fontSize=10;labelBackgroundColor=#06101f;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="key_vault" target="hub_dns_kv">
+            <mxGeometry x="0.38" relative="1" as="geometry" />
           </mxCell>
         </object>
 
@@ -339,8 +349,8 @@
                 label="UDR 0.0.0.0/0 → Firewall"
                 syl_edge="egress_udr"
                 syl_controls="Q08">
-          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#ff7a5c;strokeWidth=2;fontColor=#ffb59f;fontSize=10;labelBackgroundColor=#06101f;" edge="1" parent="1" source="vnet_spoke" target="egress_fw">
-            <mxGeometry relative="1" as="geometry"/>
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#ff7a5c;strokeWidth=2;fontColor=#ffb59f;fontSize=10;labelBackgroundColor=#06101f;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="vnet_spoke" target="egress_fw">
+            <mxGeometry relative="1" as="geometry" />
           </mxCell>
         </object>
 
@@ -348,12 +358,12 @@
                 label="Diagnostics"
                 syl_edge="diagnostics"
                 syl_controls="LOGGING">
-          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35a7ff;strokeWidth=1.5;fontColor=#35a7ff;fontSize=10;labelBackgroundColor=#06101f;" edge="1" parent="1" source="openai_chat" target="log_analytics">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35a7ff;strokeWidth=1.5;fontColor=#35a7ff;fontSize=10;labelBackgroundColor=#06101f;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;noLabel=1;" edge="1" parent="1" source="openai_chat" target="log_analytics">
             <mxGeometry relative="1" as="geometry">
               <Array as="points">
-                <mxPoint x="1105" y="252"/>
-                <mxPoint x="1105" y="705"/>
-                <mxPoint x="595" y="705"/>
+                <mxPoint x="1365" y="509.4" />
+                <mxPoint x="1365" y="716" />
+                <mxPoint x="685" y="716" />
               </Array>
             </mxGeometry>
           </mxCell>
@@ -363,12 +373,12 @@
                 label="Diagnostics"
                 syl_edge="diagnostics"
                 syl_controls="LOGGING">
-          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35a7ff;strokeWidth=1.5;fontColor=#35a7ff;fontSize=10;labelBackgroundColor=#06101f;" edge="1" parent="1" source="ai_search" target="log_analytics">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35a7ff;strokeWidth=1.5;fontColor=#35a7ff;fontSize=10;labelBackgroundColor=#06101f;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;noLabel=1;" edge="1" parent="1" source="ai_search" target="log_analytics">
             <mxGeometry relative="1" as="geometry">
               <Array as="points">
-                <mxPoint x="1105" y="366"/>
-                <mxPoint x="1105" y="705"/>
-                <mxPoint x="595" y="705"/>
+                <mxPoint x="1365" y="395.4" />
+                <mxPoint x="1365" y="716" />
+                <mxPoint x="685" y="716" />
               </Array>
             </mxGeometry>
           </mxCell>
@@ -378,12 +388,12 @@
                 label="Diagnostics"
                 syl_edge="diagnostics"
                 syl_controls="LOGGING">
-          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35a7ff;strokeWidth=1.5;fontColor=#35a7ff;fontSize=10;labelBackgroundColor=#06101f;" edge="1" parent="1" source="key_vault" target="log_analytics">
-            <mxGeometry relative="1" as="geometry">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35a7ff;strokeWidth=1.5;fontColor=#35a7ff;fontSize=10;labelBackgroundColor=#06101f;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="key_vault" target="log_analytics">
+            <mxGeometry x="0.387" relative="1" as="geometry">
               <Array as="points">
-                <mxPoint x="1105" y="480"/>
-                <mxPoint x="1105" y="705"/>
-                <mxPoint x="595" y="705"/>
+                <mxPoint x="1365" y="281.4" />
+                <mxPoint x="1365" y="716" />
+                <mxPoint x="685" y="716" />
               </Array>
             </mxGeometry>
           </mxCell>
@@ -393,11 +403,11 @@
                 label="Gateway Audit Logs"
                 syl_edge="diagnostics"
                 syl_controls="Q10,LOGGING">
-          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35a7ff;strokeWidth=1.5;fontColor=#35a7ff;fontSize=10;labelBackgroundColor=#06101f;" edge="1" parent="1" source="apim_gateway" target="log_analytics">
-            <mxGeometry relative="1" as="geometry">
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35a7ff;strokeWidth=1.5;fontColor=#35a7ff;fontSize=10;labelBackgroundColor=#06101f;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="apim_gateway" target="log_analytics">
+            <mxGeometry x="0.088" relative="1" as="geometry">
               <Array as="points">
-                <mxPoint x="425" y="462"/>
-                <mxPoint x="425" y="776"/>
+                <mxPoint x="485" y="462.5" />
+                <mxPoint x="485" y="791" />
               </Array>
             </mxGeometry>
           </mxCell>
@@ -407,8 +417,8 @@
                 label="KQL &amp; Metric Alerts"
                 syl_edge="alerts"
                 syl_controls="LOGGING">
-          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35c97e;strokeWidth=2;fontColor=#35c97e;fontSize=10;labelBackgroundColor=#06101f;" edge="1" parent="1" source="log_analytics" target="azure_monitor">
-            <mxGeometry relative="1" as="geometry"/>
+          <mxCell style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#35c97e;strokeWidth=2;fontColor=#35c97e;fontSize=10;labelBackgroundColor=#06101f;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="log_analytics" target="azure_monitor">
+            <mxGeometry relative="1" as="geometry" />
           </mxCell>
         </object>
       </root>
